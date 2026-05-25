@@ -42,12 +42,7 @@ LearDeep работает с русскоязычными пользовател
 
 ### Хостинг данных
 
-**Решение по 152-ФЗ:** Supabase **Frankfurt** регион (EU), с явным consent в onboarding на трансграничную передачу. Это **серая зона юридически**, но:
-- Многие RU-сервисы делают так же (включая enterprise)
-- Альтернативы (Yandex Cloud, Selectel) — дороже и сложнее в setup
-- Можно мигрировать в РФ-хостинг позже при росте до уровня, когда compliance критичен
-
-**Альтернатива на полную compliance:** Yandex Cloud Managed PostgreSQL + Yandex Object Storage. Стоимость +30–50%, время setup +2 недели.
+Формальное решение по data residency, юридической модели consent и пути миграции в РФ-хостинг — вынесено в **[ADR-0006](0006-data-residency.md)**. Краткая выжимка для этого ADR: PII хранится в EU (Frankfurt), на основании явного consent юзера на трансграничную передачу.
 
 ### Fallback провайдер AI
 
@@ -95,5 +90,6 @@ LearDeep работает с русскоязычными пользовател
 - [ТЗ §5.4 AI Layer](../../техническое%20задание/ai_teacher_tz_v2.md)
 - [ТЗ §13 Открытые решения](../../техническое%20задание/ai_teacher_tz_v2.md)
 - [ADR-0001: Stack Choice](0001-stack-choice.md)
+- [ADR-0006: Data residency и 152-ФЗ consent](0006-data-residency.md)
 - Anthropic Acceptable Use Policy — https://www.anthropic.com/legal/aup
 - 152-ФЗ "О персональных данных" — текущая редакция

@@ -106,7 +106,7 @@ Seed-фикстура `ielts-reading-sample`:
 
 ### Consent (152-ФЗ)
 
-На шаге 0 чекбокс: «Соглашаюсь с обработкой персональных данных и трансграничной передачей в ЕС (Frankfurt)». Без галки — submit задизейблен. Сохраняем `consent_cross_border_at` и `consent_version` (текст версионируем, чтобы при изменении политики юзер пере-подтверждал). Полное решение по data residency — отдельный ADR, ссылаемый из этого RFC (см. «Тикеты»).
+На шаге 0 чекбокс с текстом из [ADR-0006, Приложение A](../adrs/0006-data-residency.md#приложение-a--текст-consent-v1-ru). Без галки — submit задизейблен. Сохраняем `consent_cross_border_at` и `consent_version` (`"2026-05-v1"`). При bump версии — принудительный re-consent на промежуточном экране. Полное решение по data residency и выбору EU-хостинга — в [ADR-0006](../adrs/0006-data-residency.md).
 
 ### Telemetry
 
@@ -189,3 +189,4 @@ PostHog events (имя → ключевые props):
 - [ADR-0001 — Stack choice](../adrs/0001-stack-choice.md) (Clerk, Next.js, FastAPI)
 - [ADR-0003 — Content cache strategy](../adrs/0003-content-cache-strategy.md) (используется демо-веткой)
 - [ADR-0005 — LLM access from Russia](../adrs/0005-llm-access-russia.md) (связь с consent на трансграничную передачу)
+- [ADR-0006 — Data residency и 152-ФЗ consent](../adrs/0006-data-residency.md) (финальное решение по хостингу PII + consent v1)

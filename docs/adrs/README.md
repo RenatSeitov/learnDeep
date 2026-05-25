@@ -9,6 +9,7 @@
 | [0003](0003-content-cache-strategy.md) | Стратегия кэширования контента | Accepted | 2026-05-22 |
 | [0004](0004-fsrs-integration.md) | Интеграция FSRS (SRS алгоритм) | Accepted | 2026-05-22 |
 | [0005](0005-llm-access-russia.md) | Доступ к LLM API из РФ | Draft | 2026-05-22 |
+| [0006](0006-data-residency.md) | Data residency и 152-ФЗ consent | Draft | 2026-05-25 |
 
 ## Как добавлять новый ADR
 
