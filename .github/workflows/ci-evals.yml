@@ -1,0 +1,64 @@
+name: CI — Prompt Evals
+
+on:
+  pull_request:
+    paths:
+      - 'prompts/**'
+      - 'api/src/**/ai/**'
+      - 'evals/**'
+      - '.github/workflows/ci-evals.yml'
+
+jobs:
+  eval-gate:
+    name: Prompt regression gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # нужна история для diff baseline
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Install eval deps
+        working-directory: ./api
+        run: uv sync --frozen
+
+      - name: Detect changed prompts
+        id: changed
+        run: |
+          # TODO: определить какие prompts/<task>/ изменены в PR
+          # Можно через git diff --name-only origin/main HEAD -- 'prompts/**'
+          echo "Determine changed prompts — implement в Phase 0 W3"
+
+      - name: Run eval suite
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_EVAL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY_EVAL }}
+        run: |
+          uv run python evals/runner.py --task all --baseline previous
+
+      - name: Comment results to PR
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            // TODO: прочитать evals/results/latest.json и сформировать comment
+            const body = `🧪 Eval gate placeholder — implement в Phase 0 W3`;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            });
+
+      - name: Fail on regression
+        run: |
+          # TODO: exit 1 если eval runner вернул regression
+          echo "Regression gate placeholder"
